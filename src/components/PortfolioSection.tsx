@@ -74,14 +74,14 @@ export function PortfolioSection({ items }: PortfolioSectionProps) {
     touchStartX.current = null;
   };
 
-  // Duplicate items for seamless infinite continuous slider
-  const marqueeTrack = useMemo(
-    () => [
-      ...filteredItems.map((item, idx) => ({ item, originalIndex: idx })),
-      ...filteredItems.map((item, idx) => ({ item, originalIndex: idx })),
-    ],
-    [filteredItems]
-  );
+  // Cap continuous reel to 12 items (24 DOM nodes) with lightweight 420w WebP thumbnails
+  const marqueeTrack = useMemo(() => {
+    const reelItems = filteredItems.slice(0, 12);
+    return [
+      ...reelItems.map((item, idx) => ({ item, originalIndex: idx })),
+      ...reelItems.map((item, idx) => ({ item, originalIndex: idx })),
+    ];
+  }, [filteredItems]);
 
   return (
     <section
@@ -209,7 +209,7 @@ export function PortfolioSection({ items }: PortfolioSectionProps) {
                   className="hidden lg:block relative w-1/5 aspect-[3/4] shrink-0 overflow-hidden opacity-35 scale-[0.94] transition-all duration-500 hover:opacity-65 focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
                 >
                   <ProtectedImage
-                    src={prevSlide.previewSrc}
+                    src={prevSlide.thumbSrc}
                     alt={prevSlide.alt}
                     sizes="20vw"
                     showWatermark={false}
@@ -276,7 +276,7 @@ export function PortfolioSection({ items }: PortfolioSectionProps) {
                   className="hidden lg:block relative w-1/5 aspect-[3/4] shrink-0 overflow-hidden opacity-35 scale-[0.94] transition-all duration-500 hover:opacity-65 focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
                 >
                   <ProtectedImage
-                    src={nextSlide.previewSrc}
+                    src={nextSlide.thumbSrc}
                     alt={nextSlide.alt}
                     sizes="20vw"
                     showWatermark={false}
@@ -319,14 +319,7 @@ export function PortfolioSection({ items }: PortfolioSectionProps) {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {filteredItems.map((item, idx) => (
-              <motion.article
-                key={item.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: Math.min(idx * 0.03, 0.2) }}
-                className="group flex flex-col"
-              >
+              <article key={item.id} className="group flex flex-col">
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
@@ -338,9 +331,9 @@ export function PortfolioSection({ items }: PortfolioSectionProps) {
                     alt={item.alt}
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     className="h-full w-full"
-                    imgClassName="group-hover:scale-[1.04] group-hover:brightness-110"
+                    imgClassName="group-hover:scale-[1.04]"
                   />
-                  <span className="pointer-events-none absolute top-3 right-3 z-30 inline-flex h-8 w-8 items-center justify-center rounded-full border border-ivory/25 bg-charcoal/75 text-ivory opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="pointer-events-none absolute top-3 right-3 z-30 inline-flex h-8 w-8 items-center justify-center rounded-full border border-ivory/25 bg-charcoal/75 text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <Expand className="h-3.5 w-3.5 text-gold" />
                   </span>
                 </button>
@@ -352,7 +345,7 @@ export function PortfolioSection({ items }: PortfolioSectionProps) {
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
@@ -390,12 +383,12 @@ export function PortfolioSection({ items }: PortfolioSectionProps) {
                   className="group relative w-52 sm:w-64 aspect-[4/3] shrink-0 overflow-hidden border border-ivory/10 bg-charcoal transition-colors hover:border-gold/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <ProtectedImage
-                    src={item.previewSrc}
+                    src={item.thumbSrc}
                     alt={item.alt}
                     sizes="260px"
                     showWatermark={false}
                     className="h-full w-full"
-                    imgClassName="group-hover:scale-[1.05] group-hover:brightness-110"
+                    imgClassName="group-hover:scale-[1.05]"
                   />
                 </button>
               ))}

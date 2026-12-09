@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SignedServiceItem } from "@/lib/portfolio-loader";
 import { ProtectedImage } from "./ProtectedImage";
@@ -37,13 +36,9 @@ export function ServicesSection({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {services.map((service, idx) => (
-            <motion.article
+          {services.map((service) => (
+            <article
               key={service.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.65, delay: idx * 0.06 }}
               className="group flex flex-col border border-gold/20 bg-charcoal/80 transition-colors duration-500 hover:border-gold/60"
             >
               {/* Supporting Photograph */}
@@ -89,7 +84,7 @@ export function ServicesSection({
                   </button>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

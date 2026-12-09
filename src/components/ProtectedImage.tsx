@@ -36,11 +36,13 @@ export function ProtectedImage({
         fill
         sizes={sizes}
         priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
         unoptimized
         draggable={false}
         className={`${
           objectFit === "contain" ? "object-contain" : "object-cover"
-        } select-none brightness-[1.05] saturate-[1.1] transition-[transform,filter] duration-700 ease-out ${imgClassName}`}
+        } select-none brightness-[1.05] saturate-[1.1] transition-transform duration-500 ease-out ${imgClassName}`}
       />
 
       {/* Transparent protective shield to prevent casual drag/save interactions */}

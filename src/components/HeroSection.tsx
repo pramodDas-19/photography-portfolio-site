@@ -50,6 +50,10 @@ export function HeroSection({ heroSlides }: HeroSectionProps) {
   }, [heroSlides.length]);
 
   const activeSlide = heroSlides[slideIndex] ?? heroSlides[0];
+  const nextHeroSlide =
+    heroSlides.length > 1
+      ? heroSlides[(slideIndex + 1) % heroSlides.length]
+      : null;
 
   return (
     <section
@@ -81,6 +85,11 @@ export function HeroSection({ heroSlides }: HeroSectionProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Preload next Hero slide invisibly for instant transitions */}
+      {nextHeroSlide && (
+        <link rel="preload" as="image" href={nextHeroSlide.src} />
+      )}
 
       {/* Subtle 20% Dark Overlay + Bottom-Only Gradient Behind Headline */}
       <div

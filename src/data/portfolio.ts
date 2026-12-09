@@ -23,6 +23,7 @@ export interface PortfolioItem {
 }
 
 export interface SignedPortfolioItem extends PortfolioItem {
+  thumbSrc: string;
   previewSrc: string;
   lightboxSrc: string;
   videoPreviewSrc?: string;

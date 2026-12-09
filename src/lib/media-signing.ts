@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 const MEDIA_SIGNING_SECRET =
   process.env.MEDIA_SIGNING_SECRET || "julian-vance-atelier-dev-signing-key-2026";
 
-export type MediaVariant = "grid" | "lightbox" | "hero";
+export type MediaVariant = "thumb" | "grid" | "lightbox" | "hero";
 
 export function signMediaUrl(
   id: string,

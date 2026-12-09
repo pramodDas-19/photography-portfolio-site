@@ -39,6 +39,7 @@ export function getSignedPortfolioData(): {
 
   const portfolioItems: SignedPortfolioItem[] = PORTFOLIO_ITEMS.map((item) => ({
     ...item,
+    thumbSrc: signMediaUrl(item.id, "thumb"),
     previewSrc: signMediaUrl(item.id, "grid"),
     lightboxSrc: signMediaUrl(item.id, "lightbox"),
   }));
